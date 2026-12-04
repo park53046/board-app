@@ -43,6 +43,7 @@ export default async function RootLayout({
           <Link href="/coding" className="nav-btn">코딩 교실</Link>
           <Link href="/data-lab" className="nav-btn">데이터 분석</Link>
           <Link href="/news" className="nav-btn">오늘의 뉴스</Link>
+          <a href="/bitrush/index.html" className="nav-btn">DIGI게임</a>
           <a href="https://class-viki.vercel.app" target="_blank" rel="noopener noreferrer" className="nav-btn">클래스룸</a>
 
           {/* 로그인 상태 영역 (오른쪽) */}
