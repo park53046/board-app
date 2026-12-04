@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비트 러시</title>
+<style>
+  :root { --bg:#10131a; --panel:#181d28; --line:#2a3242; --ink:#e8ecf4; --mute:#8a93a6; --on:#3ee08f; --accent:#ffcf4a; --bad:#ff5d6c; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;
+         display:flex; align-items:center; justify-content:center; padding:16px; }
+  .game { width:100%; max-width:760px; text-align:center; }
+  .hud { display:flex; justify-content:space-between; font-size:15px; color:var(--mute); margin-bottom:8px; }
+  .hud b { color:var(--ink); font-size:20px; font-variant-numeric:tabular-nums; }
+  .timebar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin-bottom:28px; }
+  .timebar i { display:block; height:100%; background:var(--accent); width:100%; transition:width .1s linear; }
+  .label { color:var(--mute); font-size:14px; letter-spacing:2px; }
+  #target { font-size:clamp(72px,16vw,128px); font-weight:900; line-height:1; margin:6px 0 4px; font-variant-numeric:tabular-nums; transition:transform .15s; }
+  #target.hit { transform:scale(1.15); color:var(--on); }
+  #sum { font-size:18px; color:var(--mute); margin-bottom:24px; font-variant-numeric:tabular-nums; min-height:24px; }
+  #sum.over { color:var(--bad); }
+  .bits { display:grid; grid-template-columns:repeat(8,1fr); gap:8px; }
+  .bit { background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:14px 0 10px; cursor:pointer; user-select:none; transition:all .08s; color:var(--ink); font:inherit; }
+  .bit .v { font-size:clamp(28px,6vw,44px); font-weight:800; font-family:Consolas,monospace; }
+  .bit .p { font-size:12px; color:var(--mute); margin-top:4px; }
+  .bit .k { font-size:11px; color:#566078; }
+  .bit.on { background:#163a2a; border-color:var(--on); color:var(--on); box-shadow:0 0 18px #3ee08f44; }
+  .bit.locked { opacity:.18; pointer-events:none; }
+  .msg { margin-top:22px; min-height:26px; color:var(--accent); font-weight:700; }
+  .overlay { position:fixed; inset:0; background:rgba(10,12,18,.88); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .overlay.hide { display:none; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px 32px; max-width:440px; text-align:center; }
+  .box h1 { margin:0 0 8px; font-size:34px; }
+  .box p { color:var(--mute); line-height:1.6; margin:8px 0; }
+  .box .big { font-size:52px; font-weight:900; color:var(--accent); margin:6px 0; }
+  .play { font:inherit; font-size:18px; font-weight:800; background:var(--accent); color:#1a1a1a; border:0; border-radius:12px; padding:12px 32px; cursor:pointer; margin-top:14px; }
+  .home { position:fixed; top:14px; left:16px; color:var(--mute); text-decoration:none; font-size:14px; border:1px solid var(--line); border-radius:10px; padding:6px 12px; background:var(--panel); }
+  .home:hover { color:var(--ink); border-color:var(--accent); }
+  @media (max-width:520px){ .bits { gap:4px; } .bit { padding:10px 0 6px; } .bit .k { display:none; } }
+</style>
+</head>
+<body>
+<a class="home" href="/">← 홈페이지</a>
+<div class="game">
+  <div class="hud">
+    <span>점수 <b id="score">0</b></span>
+    <span>연속 <b id="combo">0</b></span>
+    <span>남은 시간 <b id="time">60</b>초</span>
+  </div>
+  <div class="timebar"><i id="tbar"></i></div>
+  <div class="label">이 수를 2진수로 만드세요</div>
+  <div id="target">0</div>
+  <div id="sum">현재 0</div>
+  <div class="bits" id="bits"></div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="box" id="box">
+    <h1>비트 러시</h1>
+    <p>제시된 10진수가 되도록 비트를 켜고 끄세요.<br>맞히면 자동으로 다음 문제! 정답마다 <b>+2초</b>.</p>
+    <p>클릭하거나 키보드 <b>1 ~ 8</b>로 비트를 토글합니다.<br>점수가 오르면 쓸 수 있는 비트가 늘어나요.</p>
+    <button class="play" id="playBtn">시작 (Enter)</button>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+const START = 60;
+let bits = Array(8).fill(0), target = 0, score = 0, combo = 0, solved = 0, timeLeft = START, playing = false, loop = null, lastT = 0, qStart = 0;
+
+// 비트 버튼 만들기 (왼쪽이 128)
+const wrap = $('bits');
+const els = [];
+for (let i=0; i<8; i++){
+  const b = document.createElement('button'); b.className = 'bit';
+  b.innerHTML = `<div class="v">0</div><div class="p">${2**(7-i)}</div><div class="k">[${i+1}]</div>`;
+  b.onclick = () => toggle(i);
+  wrap.append(b); els.push(b);
+}
+const activeBits = () => Math.min(8, 4 + Math.floor(solved/4));   // 4비트에서 시작, 4문제마다 1비트씩
+const value = () => bits.reduce((s,v,i) => s + v*2**(7-i), 0);
+
+function draw(){
+  const n = activeBits();
+  els.forEach((el,i) => {
+    el.classList.toggle('on', !!bits[i]);
+    el.classList.toggle('locked', i < 8-n);
+    el.querySelector('.v').textContent = bits[i];
+  });
+  const v = value();
+  $('sum').textContent = `현재 ${v}  (${bits.join('').slice(8-n)})`;
+  $('sum').classList.toggle('over', v > target);
+  $('score').textContent = score; $('combo').textContent = combo;
+  $('time').textContent = Math.ceil(timeLeft);
+  $('tbar').style.width = Math.min(100, timeLeft/START*100) + '%';
+}
+function newTarget(){
+  const n = activeBits(); let t;
+  do { t = 1 + Math.floor(Math.random()*(2**n - 1)); } while (t === target);
+  target = t; bits.fill(0); qStart = performance.now();
+  $('target').textContent = target;
+  draw();
+}
+function toggle(i){
+  if (!playing || i < 8-activeBits()) return;
+  bits[i] ^= 1; draw();
+  if (value() === target) correct();
+}
+function correct(){
+  const secs = (performance.now()-qStart)/1000;
+  combo++; solved++;
+  const speed = secs < 2 ? 2 : secs < 4 ? 1 : 0;
+  const gained = 10 * activeBits() / 4 + combo*2 + speed*5;
+  score += Math.round(gained); timeLeft += 2;
+  $('msg').textContent = speed === 2 ? `번개 같아요! +${Math.round(gained)}` : `정답! +${Math.round(gained)}`;
+  const t = $('target'); t.classList.add('hit'); setTimeout(() => t.classList.remove('hit'), 160);
+  setTimeout(newTarget, 120);
+}
+function frame(now){
+  if (!playing) return;
+  timeLeft -= (now - lastT)/1000; lastT = now;
+  if (timeLeft <= 0){ timeLeft = 0; end(); }
+  draw();
+  if (playing) loop = requestAnimationFrame(frame);
+}
+function start(){
+  score = 0; combo = 0; solved = 0; timeLeft = START; playing = true; target = 0;
+  $('overlay').classList.add('hide'); $('msg').textContent = '';
+  newTarget(); lastT = performance.now(); loop = requestAnimationFrame(frame);
+}
+function end(){
+  playing = false; cancelAnimationFrame(loop);
+  const best = Math.max(score, +(store.get('bitrush-best')||0));
+  const isNew = score > 0 && score >= best;
+  store.set('bitrush-best', best);
+  $('box').innerHTML = `<h1>시간 종료</h1><div class="big">${score}점</div>
+    <p>${solved}문제 해결 · 최고 기록 ${best}점${isNew ? ' <b style="color:#3ee08f">신기록!</b>' : ''}</p>
+    <p>마지막 문제: ${target} = ${target.toString(2)}<sub>(2)</sub></p>
+    <button class="play" id="playBtn">다시 하기 (Enter)</button>`;
+  $('playBtn').onclick = start;
+  $('overlay').classList.remove('hide');
+}
+// 틀린 비트를 켜 둔 채 오래 있으면 연속 끊김: 목표를 넘긴 상태에서 다른 비트 누르면 콤보 리셋
+wrap.addEventListener('click', () => { if (playing && value() > target) combo = 0; });
+document.addEventListener('keydown', e => {
+  if (!playing && e.key === 'Enter'){ start(); return; }
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 8){ toggle(n-1); if (playing && value() > target) combo = 0; }
+});
+$('playBtn').onclick = start;
+draw();
+</script>
+</body>
+</html>
