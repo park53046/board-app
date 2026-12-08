@@ -281,7 +281,7 @@ export default async function NewsPage() {
 const styles: Record<string, React.CSSProperties> = {
   wrap: { maxWidth: 1000, margin: "32px auto", padding: "0 16px 48px", colorScheme: "light" },
   header: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20, flexWrap: "wrap", gap: 8 },
-  title: { margin: "0 0 4px", fontSize: 26, fontWeight: 800, color: "#1a2b4a" },
+  title: { margin: "0 0 4px", fontSize: 26, fontWeight: 800, color: "#e5e7eb" },
   sub: { margin: 0, fontSize: 13, color: "#94a3b8" },
   back: { fontSize: 14, color: "#64748b", textDecoration: "none" },
 
