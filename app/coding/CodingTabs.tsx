@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const TABS = [
   { key: "guide", label: "📘 바이브코딩 가이드", src: "/vibe-guide/index.html" },
-  { key: "honjobs", label: "💻 코딩 교실 (혼잡스)", src: "https://honjobs.com/54" },
+  { key: "honjobs", label: "💻 코딩 교실 ", src: "" },
 ];
 
 export default function CodingTabs() {
