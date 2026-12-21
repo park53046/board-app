@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩 시작 가이드</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1a2238; --sub:#5b6478; --line:#e3e7f0;
+    --brand:#ff6b35; --brand-soft:#fff1ea; --navy:#1f2a55; --ok:#12a37a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.7;word-break:keep-all}
+  a{color:var(--brand)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  /* 표지 */
+  .hero{background:linear-gradient(135deg,#1f2a55 0%,#2c3f86 60%,#3b5bd9 100%);color:#fff;padding:56px 20px 44px;text-align:center}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:3px;color:#ffd2bf;border:1px solid #ffffff40;border-radius:20px;padding:4px 14px;margin-bottom:16px}
+  .hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,44px);line-height:1.25}
+  .hero h1 span{color:#ffb38f}
+  .hero p{margin:0 auto;max-width:640px;color:#dbe2ff;font-size:15.5px}
+  .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+  .steps a{color:#fff;text-decoration:none;background:#ffffff1a;border:1px solid #ffffff33;border-radius:30px;padding:7px 16px;font-size:14px;font-weight:700;transition:.15s}
+  .steps a:hover{background:var(--brand);border-color:var(--brand)}
+
+  /* 섹션 공통 */
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;margin-top:22px;box-shadow:0 4px 18px #1f2a5508}
+  .tag{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--brand)}
+  section h2{margin:4px 0 18px;font-size:clamp(20px,3vw,25px);line-height:1.4;color:var(--navy)}
+  section h3{margin:22px 0 8px;font-size:17px;color:var(--navy)}
+  ul.dot{margin:0;padding:0;list-style:none}
+  ul.dot li{position:relative;padding-left:18px;margin:6px 0;color:#2d354a}
+  ul.dot li::before{content:"▸";position:absolute;left:0;color:var(--brand)}
+  ul.dot b{color:var(--ink)}
+  .fig{margin:6px 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafbfd}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:12.5px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line)}
+  .tip{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:14.5px}
+  .tip b{color:#d4501f}
+  code,.kbd{font-family:Consolas,monospace;background:#eef1f8;border-radius:6px;padding:1px 6px;font-size:.92em}
+
+  /* 4단계 흐름 */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .flow div{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative}
+  .flow div b{display:block;font-size:13px;color:var(--brand);margin-bottom:2px}
+  .flow div strong{display:block;font-size:16px;color:var(--navy);margin-bottom:6px}
+  .flow div p{margin:0;font-size:13.5px;color:var(--sub)}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  .rules div{border:1px dashed #f3b79e;border-radius:12px;padding:12px 14px;font-size:14.5px;background:#fffaf7}
+  .rules div b{color:var(--brand);margin-right:6px}
+
+  /* 표 */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+  th{background:#f2f5fc;color:var(--navy);font-weight:800}
+  td:first-child{font-weight:800;white-space:nowrap}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fbfcff}
+  .box h4{margin:0 0 8px;font-size:16px;color:var(--navy)}
+
+  .pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+  .pipe span{background:#eef2ff;color:var(--navy);border-radius:8px;padding:4px 10px;font-weight:700}
+  .pipe i{font-style:normal;color:var(--sub)}
+
+  .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .chips div{background:#eafaf4;border:1px solid #bfeadb;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#0d6e52}
+  .chips div b{display:block;font-size:14px;color:#0a5a43}
+
+  .part2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .part2 div{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,#fff, #f6f8fe)}
+  .part2 small{color:var(--brand);font-weight:800;letter-spacing:1px}
+  .part2 strong{display:block;font-size:18px;color:var(--navy);margin:2px 0}
+  .part2 p{margin:0;font-size:13.5px;color:var(--sub)}
+  .check{margin-top:18px;background:#f0fbf6;border:1px solid #bfeadb;border-radius:14px;padding:16px 18px}
+  .check h4{margin:0 0 10px;color:#0a5a43}
+  .check ol{margin:0;padding-left:20px}
+  .check li{margin:4px 0}
+  .check li::marker{color:var(--ok);font-weight:800}
+
+  .top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;box-shadow:0 6px 16px #0003}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:30px}
+
+  @media (max-width:760px){
+    section{padding:22px 18px}
+    .flow{grid-template-columns:1fr 1fr}
+    .rules,.two{grid-template-columns:1fr}
+    .chips{grid-template-columns:repeat(2,1fr)}
+    .part2{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="eyebrow">VIBE CODING HANDBOOK · 입문자용 지침 및 설명서</div>
+  <h1>바이브코딩(Vibe Coding)<br><span>시작 가이드 &amp; 실전 설명서</span></h1>
+  <p>아이디어 구상부터 클로드코드(Claude Code) 개발, Git/GitHub 버전 관리, Supabase 백엔드 통합, Vercel 자동 배포까지 한눈에 익히는 5단계 안내서</p>
+  <nav class="steps">
+    <a href="#g1">01. 클로드코드</a>
+    <a href="#g2">02. Git 설치</a>
+    <a href="#g3">03. GitHub 연동</a>
+    <a href="#g4">04. Supabase</a>
+    <a href="#g5">05. Vercel 배포</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- 핵심 흐름 -->
+  <section id="overview">
+    <div class="tag">OVERVIEW · 핵심 흐름</div>
+    <h2>바이브코딩은 아이디어에서 서비스까지 4단계 파이프라인으로 완성된다</h2>
+    <div class="flow">
+      <div><b>1. 환경 세팅</b><strong>LLM 기획 + 클로드코드</strong><p>ChatGPT·Gemini·Claude로 기획하고 클로드코드로 개발</p></div>
+      <div><b>2. 버전 관리</b><strong>Git + GitHub 창고</strong><p>모든 코드를 Git으로 기록하고 GitHub에 안전하게 백업·협업</p></div>
+      <div><b>3. 화면 &amp; 데이터</b><strong>프론트엔드 + Supabase</strong><p>화면(Front)은 규모에 맞게, 서버·DB(Back)는 Supabase 통합</p></div>
+      <div><b>4. 자동 배포</b><strong>Vercel 글로벌 공개</strong><p>GitHub 푸시만으로 빌드·배포, 프리뷰 URL·SSL 자동 제공</p></div>
+    </div>
+    <h3>★ 바이브코딩 한 줄 요약 — 입문자가 기억해야 할 4가지 원칙</h3>
+    <div class="rules">
+      <div><b>원칙 ①</b>개발도구 세팅은 클로드 코드(Claude Code) 하나로 통합해 터미널 없이 바로 사용한다.</div>
+      <div><b>원칙 ②</b>GitHub로 코드를 연동해 두어 어디서나 작업하고 안전하게 백업한다.</div>
+      <div><b>원칙 ③</b>프론트엔드는 프로젝트 규모에 따라 세팅하고, 백엔드는 Supabase로 통합 관리한다.</div>
+      <div><b>원칙 ④</b>Vercel로 자동 배포를 연결해 배포 과정까지 클릭 없이 쉽게 끝낸다.</div>
+    </div>
+  </section>
+
+  <!-- 전체 지도 -->
+  <section id="map">
+    <div class="tag">BIG PICTURE · 바이브코딩 지도</div>
+    <h2>전체 지도 한눈에 보기: 말로 개발하고 클릭 없이 배포하는 생태계</h2>
+    <figure class="fig"><img src="img/s3.jpg" alt="바이브코딩 전체 지도" loading="lazy"><figcaption>바이브코딩 전체 지도 — 클릭하면 크게 볼 수 있어요</figcaption></figure>
+    <h3>지도 핵심 포인트 3가지</h3>
+    <ul class="dot">
+      <li><b>자연어 중심 개발:</b> 터미널이나 VS Code 등 기존 도구 대신 클로드코드에 말하듯이 요청해 코드를 작성합니다.</li>
+      <li><b>유기적 도구 연결:</b> 로컬(Claude Code) → 기록(Git) → 창고(GitHub) → DB(Supabase) → 배포(Vercel)가 하나로 이어집니다.</li>
+      <li><b>Part 2 확장 예고:</b> 기본 흐름을 익힌 뒤에는 하네스, .md 파일, 커넥트, API, 스킬, 에이전트 등 전문 영역으로 확장합니다.</li>
+    </ul>
+  </section>
+
+  <!-- STEP 1 -->
+  <section id="step1">
+    <div class="tag">STEP 1 · 환경 세팅</div>
+    <h2>ChatGPT·Gemini·Claude는 기획과 리서치, 클로드코드는 구현을 전담한다</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>LLM 도구</th><th>주요 강점 (지도 기준)</th><th>바이브코딩에서의 활용</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT</td><td>아이디어 정리 · 기획 도움</td><td>만들고 싶은 서비스의 초기 콘셉트와 요구사항 구체화</td></tr>
+          <tr><td>Gemini</td><td>검색/리서치 · 아이디어 확장</td><td>시장·레퍼런스 조사 및 기능 아이디어 확장</td></tr>
+          <tr><td>Claude</td><td>코드 생성 · 아이디어 기획</td><td>실제 코드 작성 능력과 기획의 균형, 클로드코드 기반</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><b>▸ 실전 요청 예시:</b> "간단한 투두리스트 앱 만들고 싶어!"<br>
+      자연어로 말해주면 AI가 알아서 ① 규모 파악 → ② 기능 목록화 → ③ UI/UX 개선 → ④ 기술 스택 추천 → ⑤ 초기 코드 모두 생성까지 처리합니다.</div>
+    <h3>클로드코드(claude-code) 하나로 끝내는 이유</h3>
+    <ul class="dot">
+      <li><b>긴 컨텍스트 이해력 최고:</b> 프로젝트 전체 맥락을 길게 기억하며 작업합니다.</li>
+      <li><b>편집·실험·테스트 한 번에:</b> 터미널이나 VS Code를 오가지 않고 파일 편집, 실험, 테스트를 일괄 수행합니다.</li>
+      <li><b>일관된 프론트엔드 코드:</b> 화면 맥락을 기억해 일관성 있는 UI 코드를 작성합니다.</li>
+      <li><b>Terminal 없이 바로 사용:</b> claude-code 설치 후 별도 터미널 조작 없이 바로 활용할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <!-- GUIDE 01 -->
+  <section id="g1">
+    <div class="tag">GUIDE 01 / 05 · 클로드코드 설치하기</div>
+    <h2>Guide 01: 클로드코드(Claude Code) 설치로 개발 환경 세팅을 끝낸다</h2>
+    <figure class="fig"><img src="img/s5.jpg" alt="클로드코드 다운로드 화면" loading="lazy"><figcaption>claude.ai/download 다운로드 화면</figcaption></figure>
+    <h3>클로드코드란 &amp; 설치 개요</h3>
+    <ul class="dot">
+      <li><b>도구 정의:</b> 인공지능에게 말로 시켜서 프로그램을 만드는 바이브코딩의 핵심 도구입니다.</li>
+      <li><b>전체 진행 범위:</b> 다운로드부터 로그인, 코드(Code) 탭 열기까지 총 5단계로 완료됩니다.</li>
+      <li><b>Step 1. 내 컴퓨터용 받기:</b> 인터넷 주소창에 <code>claude.ai/download</code> 를 입력해 접속합니다.</li>
+      <li><b>버튼 클릭:</b> 화면의 "Download for macOS" 등 내 컴퓨터 운영체제에 맞는 다운로드 버튼을 누릅니다.</li>
+    </ul>
+    <div class="tip"><b>[TIP] 누구나 따라하기 포인트</b><br>바이브코딩을 시작하려면 가장 먼저 내 컴퓨터에 클로드코드를 설치해야 합니다. 별도 코딩 지식 없이 가이드 순서대로 진행하면 됩니다.</div>
+  </section>
+
+  <!-- GUIDE 02 -->
+  <section id="g2">
+    <div class="tag">GUIDE 02 / 05 · Git 설치하기 (윈도우)</div>
+    <h2>Guide 02: Git은 코드 기록 도구이며 맥은 기본 탑재, 윈도우만 설치한다</h2>
+    <figure class="fig"><img src="img/s6.jpg" alt="Git 설치 안내 화면" loading="lazy"><figcaption>Git 설치 안내 — 먼저 맥인지 윈도우인지 확인</figcaption></figure>
+    <h3>Git(깃)의 역할</h3>
+    <p style="margin:0">내가 만든 코드의 저장·기록을 담당하는 기본 프로그램입니다. 나중에 GitHub에 코드를 올릴 때 뒤에서 일해 주며, 없으면 클로드코드가 "Git을 설치하라"고 안내합니다.</p>
+    <div class="two">
+      <div class="box"><h4>🍎 Mac (맥) 사용자</h4>
+        <ul class="dot">
+          <li>대부분 Git이 기본으로 내장되어 있음</li>
+          <li>클로드코드가 Git이 없다고 하지 않으면 이 단계는 건너뛰어도 무방</li>
+          <li>확인 방법: 클로드코드에게 <b>"git 깔려 있어?"</b> 라고 질문</li>
+        </ul></div>
+      <div class="box"><h4>🪟 Windows (윈도우) 사용자</h4>
+        <ul class="dot">
+          <li>기본 탑재되어 있지 않아 별도 설치 필요</li>
+          <li>1단계 OS 확인 후 다음 설치 단계를 그대로 따라 진행</li>
+          <li>설치 후 GitHub 연동의 기반이 됨</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <!-- GUIDE 03 -->
+  <section id="g3">
+    <div class="tag">GUIDE 03 / 05 · GitHub 가입하고 연결하기</div>
+    <h2>Guide 03: GitHub는 코드 창고이자 협업·자동 배포의 출발점이다</h2>
+    <figure class="fig"><img src="img/s7.jpg" alt="GitHub 가입 화면" loading="lazy"><figcaption>github.com/signup 무료 가입 화면</figcaption></figure>
+    <h3>계정 생성 및 연결 (Step 1)</h3>
+    <ul class="dot">
+      <li><b>역할:</b> 코드를 올려두는 인터넷 창고 겸 백업 공간입니다. 여기에 올려둬야 나중에 Vercel로 사이트를 띄울 수 있습니다.</li>
+      <li><b>무료 가입:</b> <code>github.com/signup</code> 접속 후 Google·Apple 계정 또는 Email/Password/Username으로 가입합니다.</li>
+      <li><b>자동 저장:</b> 클로드코드와 연결해 두면 말 한마디로 코드를 자동 저장할 수 있습니다.</li>
+    </ul>
+    <h3>GitHub 실전 관리 원칙 (지도 기준)</h3>
+    <ul class="dot">
+      <li><b>Git 관리:</b> 모든 코드는 Git으로 체계적으로 관리</li>
+      <li><b>커밋 습관:</b> 커밋(저장)은 자주, 메시지는 명확하게 작성</li>
+      <li><b>브랜치 &amp; PR:</b> 브랜치로 기능 개발 후 Pull Request로 리뷰</li>
+      <li><b>이슈 &amp; 오픈소스:</b> 이슈로 작업 관리, Open Source로 빠른 성장 가능</li>
+    </ul>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3">
+    <div class="tag">STEP 3 · 서비스 구조 이해</div>
+    <h2>프론트엔드(화면)는 규모에 맞게, 백엔드(데이터)는 Supabase로 통합한다</h2>
+    <div class="two">
+      <div class="box"><h4>🕒 3-1. Front-end (사용자 화면) — 보여지는 곳</h4>
+        <ul class="dot">
+          <li><b>쉬운 비유:</b> 시계에 비유하면 사용자의 눈에 직접 보이는 "시계 화면"에 해당합니다.</li>
+          <li><b>기본 언어:</b> 웹의 기초가 되는 HTML, CSS, 자바스크립트(JavaScript) 언어를 사용합니다.</li>
+          <li><b>밀키트 (프레임워크):</b> 규모가 커지거나 앱을 만들 때는 React, Flutter, React Native 같은 검증된 밀키트를 활용합니다.</li>
+          <li><b>클로드코드 강점:</b> 프론트엔드 맥락을 기억해 일관된 UI/UX 코드를 생성해 줍니다.</li>
+        </ul></div>
+      <div class="box"><h4>⚙️ 3-2. Back-end (서버/데이터) — 보이지 않는 곳</h4>
+        <ul class="dot">
+          <li><b>쉬운 비유:</b> 시계 내부에서 보이지 않게 돌아가는 "시계 태엽" 역할을 합니다.</li>
+          <li><b>통합 매니저:</b> Supabase가 복잡한 백엔드 영역을 모두 해결하는 매니저 역할을 맡습니다.</li>
+        </ul></div>
+    </div>
+    <div class="chips">
+      <div><b>✓ 인증 (Auth)</b>회원가입 · 로그인</div>
+      <div><b>✓ 데이터베이스</b>(Postgres) 회원·글·데이터 저장</div>
+      <div><b>✓ 실시간</b>(Realtime) 데이터 동기화</div>
+      <div><b>✓ 서버리스 함수</b>(Edge) 백엔드 로직 실행</div>
+      <div><b>✓ 스토리지</b>(파일) 이미지·파일 보관</div>
+    </div>
+  </section>
+
+  <!-- GUIDE 04 -->
+  <section id="g4">
+    <div class="tag">GUIDE 04 / 05 · Supabase 시작하기</div>
+    <h2>Guide 04: Supabase는 GitHub 계정 연동으로 무료 데이터베이스를 제공한다</h2>
+    <figure class="fig"><img src="img/s9.jpg" alt="Supabase 로그인 화면" loading="lazy"><figcaption>supabase.com → Sign in → Continue with GitHub</figcaption></figure>
+    <h3>Supabase 가입 및 연결 흐름</h3>
+    <ul class="dot">
+      <li><b>데이터베이스란?:</b> 회원 정보, 게시글, 사진 같은 데이터를 안전하게 담아두는 창고입니다. Supabase가 이 창고를 무료로 만들어 줍니다.</li>
+      <li><b>Step 1. 접속 및 로그인:</b> 주소창에 <code>supabase.com</code> 에 접속한 뒤 우측 상단 Sign in 을 누릅니다.</li>
+      <li><b>GitHub 계정 추천:</b> "Continue with GitHub" 버튼을 클릭해 앞서 만든 GitHub 계정으로 간편 가입합니다.</li>
+      <li><b>핵심 연동 방식:</b> 프로젝트를 생성한 뒤 발급되는 열쇠(키)를 클로드코드에 연결하면 백엔드 연동이 완료됩니다.</li>
+    </ul>
+    <div class="tip"><b>[POINT] 왜 GitHub 계정을 추천하나요?</b><br>이미 만든 GitHub 계정 하나로 Supabase와 Vercel까지 모두 통합 로그인할 수 있어 계정 관리와 서비스 연동이 훨씬 간편해집니다.</div>
+  </section>
+
+  <!-- GUIDE 05 -->
+  <section id="g5">
+    <div class="tag">GUIDE 05 / 05 · Vercel로 인터넷에 올리기</div>
+    <h2>Guide 05: Vercel은 GitHub 푸시만으로 전 세계에 사이트를 자동 배포한다</h2>
+    <figure class="fig"><img src="img/s10.jpg" alt="Vercel 로그인 화면" loading="lazy"><figcaption>vercel.com → Log In / Sign Up → Continue with GitHub</figcaption></figure>
+    <h3>배포(Deploy)와 Vercel 가입</h3>
+    <ul class="dot">
+      <li><b>배포(Deploy)란?:</b> 내 컴퓨터에만 있던 사이트를 누구나 접속할 수 있는 진짜 인터넷 주소로 올리는 과정입니다.</li>
+      <li><b>Step 1. Vercel 가입:</b> <code>vercel.com</code> 접속 → Log In / Sign Up → "Continue with GitHub" 를 선택합니다.</li>
+      <li><b>자동 새로고침:</b> GitHub와 연결해 두면 코드를 수정해 올릴 때마다 사이트가 자동으로 새로고침됩니다.</li>
+    </ul>
+    <h3>Vercel 자동 배포 혜택 (지도 기준)</h3>
+    <div class="pipe"><span>GitHub Push</span><i>→</i><span>Vercel 자동 빌드 &amp; 배포</span><i>→</i><span>전 세계 공개</span></div>
+    <ul class="dot" style="margin-top:10px">
+      <li>프리뷰 URL 자동 생성으로 배포 전 미리보기 가능</li>
+      <li>CDN 및 SSL 글로벌 엣지 네트워크 기본 제공</li>
+    </ul>
+  </section>
+
+  <!-- NEXT -->
+  <section id="next">
+    <div class="tag">NEXT STEPS · PART 2 확장 로드맵</div>
+    <h2>Part 2 확장 로드맵: 기본 5단계를 마친 뒤 6가지 전문 개념으로 나아간다</h2>
+    <div class="part2">
+      <div><small>PART 2 · 01</small><strong>하네스란?</strong><p>Part 2 확장 핵심 개념</p></div>
+      <div><small>PART 2 · 02</small><strong>.md 파일?</strong><p>문서·지침 기반 개발</p></div>
+      <div><small>PART 2 · 03</small><strong>커넥트?</strong><p>외부 서비스·도구 연결</p></div>
+      <div><small>PART 2 · 04</small><strong>API?</strong><p>데이터·기능 통신 인터페이스</p></div>
+      <div><small>PART 2 · 05</small><strong>스킬?</strong><p>재사용 가능한 전문 작업 단위</p></div>
+      <div><small>PART 2 · 06</small><strong>에이전트?</strong><p>자율 수행 AI 작업자</p></div>
+    </div>
+    <div class="check">
+      <h4>✓ Part 1 완료 체크리스트 — 아래 5가지를 마치면 바로 첫 서비스를 만들 수 있습니다</h4>
+      <ol>
+        <li><code>claude.ai/download</code> 클로드코드 설치</li>
+        <li>Git 확인/설치 (윈도우)</li>
+        <li>GitHub 가입·연동</li>
+        <li>Supabase DB 생성</li>
+        <li>Vercel 자동 배포 연결</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>바이브코딩(Vibe Coding) 시작 가이드 · 실전 지침서</footer>
+</main>
+
+<a class="top" href="#top" title="맨 위로">↑</a>
+<script>
+  // 그림을 누르면 새 탭에서 크게 보기
+  document.querySelectorAll('.fig img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => window.open(img.src, '_blank'));
+  });
+</script>
+</body>
+</html>
