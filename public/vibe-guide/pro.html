@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩 전문 과정 — Part 2</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1a2238; --sub:#5b6478; --line:#e3e7f0;
+    --brand:#ff6b35; --brand-soft:#fff1ea; --navy:#1f2a55; --ok:#12a37a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.7;word-break:keep-all}
+  a{color:var(--brand)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  /* 표지 */
+  .hero{background:linear-gradient(135deg,#1f2a55 0%,#2c3f86 60%,#3b5bd9 100%);color:#fff;padding:56px 20px 44px;text-align:center}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:3px;color:#ffd2bf;border:1px solid #ffffff40;border-radius:20px;padding:4px 14px;margin-bottom:16px}
+  .hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,44px);line-height:1.25}
+  .hero h1 span{color:#ffb38f}
+  .hero p{margin:0 auto;max-width:640px;color:#dbe2ff;font-size:15.5px}
+  .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+  .steps a{color:#fff;text-decoration:none;background:#ffffff1a;border:1px solid #ffffff33;border-radius:30px;padding:7px 16px;font-size:14px;font-weight:700;transition:.15s}
+  .steps a:hover{background:var(--brand);border-color:var(--brand)}
+
+  /* 섹션 공통 */
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;margin-top:22px;box-shadow:0 4px 18px #1f2a5508}
+  .tag{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--brand)}
+  section h2{margin:4px 0 18px;font-size:clamp(20px,3vw,25px);line-height:1.4;color:var(--navy)}
+  section h3{margin:22px 0 8px;font-size:17px;color:var(--navy)}
+  ul.dot{margin:0;padding:0;list-style:none}
+  ul.dot li{position:relative;padding-left:18px;margin:6px 0;color:#2d354a}
+  ul.dot li::before{content:"▸";position:absolute;left:0;color:var(--brand)}
+  ul.dot b{color:var(--ink)}
+  .fig{margin:6px 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafbfd}
+  .fig img{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:12.5px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line)}
+  .tip{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:14.5px}
+  .tip b{color:#d4501f}
+  code,.kbd{font-family:Consolas,monospace;background:#eef1f8;border-radius:6px;padding:1px 6px;font-size:.92em}
+
+  /* 4단계 흐름 */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .flow div{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative}
+  .flow div b{display:block;font-size:13px;color:var(--brand);margin-bottom:2px}
+  .flow div strong{display:block;font-size:16px;color:var(--navy);margin-bottom:6px}
+  .flow div p{margin:0;font-size:13.5px;color:var(--sub)}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  .rules div{border:1px dashed #f3b79e;border-radius:12px;padding:12px 14px;font-size:14.5px;background:#fffaf7}
+  .rules div b{color:var(--brand);margin-right:6px}
+
+  /* 표 */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+  th{background:#f2f5fc;color:var(--navy);font-weight:800}
+  td:first-child{font-weight:800;white-space:nowrap}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fbfcff}
+  .box h4{margin:0 0 8px;font-size:16px;color:var(--navy)}
+
+  .pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+  .pipe span{background:#eef2ff;color:var(--navy);border-radius:8px;padding:4px 10px;font-weight:700}
+  .pipe i{font-style:normal;color:var(--sub)}
+
+  .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .chips div{background:#eafaf4;border:1px solid #bfeadb;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#0d6e52}
+  .chips div b{display:block;font-size:14px;color:#0a5a43}
+
+  .part2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .part2 div{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,#fff, #f6f8fe)}
+  .part2 small{color:var(--brand);font-weight:800;letter-spacing:1px}
+  .part2 strong{display:block;font-size:18px;color:var(--navy);margin:2px 0}
+  .part2 p{margin:0;font-size:13.5px;color:var(--sub)}
+  .check{margin-top:18px;background:#f0fbf6;border:1px solid #bfeadb;border-radius:14px;padding:16px 18px}
+  .check h4{margin:0 0 10px;color:#0a5a43}
+  .check ol{margin:0;padding-left:20px}
+  .check li{margin:4px 0}
+  .check li::marker{color:var(--ok);font-weight:800}
+
+  ol.num{margin:0;padding-left:22px}
+  ol.num li{margin:7px 0;color:#2d354a}
+  ol.num li::marker{color:var(--brand);font-weight:800}
+  pre.code{background:#1f2a55;color:#e6ebff;border-radius:12px;padding:14px 16px;font-family:Consolas,monospace;font-size:13.5px;overflow-x:auto;margin:12px 0 0;line-height:1.6}
+  .go{display:block;margin-top:16px;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:13px}
+  .go:hover{background:var(--brand)}
+  .top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;box-shadow:0 6px 16px #0003}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:30px}
+
+  @media (max-width:760px){
+    section{padding:22px 18px}
+    .flow{grid-template-columns:1fr 1fr}
+    .rules,.two{grid-template-columns:1fr}
+    .chips{grid-template-columns:repeat(2,1fr)}
+    .part2{grid-template-columns:1fr 1fr}
+  }
+  .back{display:inline-block;margin-top:18px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px}
+  .back:hover{border-color:var(--brand);color:var(--brand)}
+  .map6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .map6 div{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .map6 em{display:block;font-style:normal;font-size:30px}
+  .map6 b{display:block;font-size:17px;color:var(--navy);margin:4px 0 2px}
+  .map6 p{margin:0;font-size:13.5px;color:var(--sub)}
+  .map6 u{text-decoration:none;color:var(--brand);font-weight:700}
+  p.m{margin:0;font-size:14.5px;color:#2d354a}
+  .say{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+  .say p{margin:8px 0;font-size:14.5px}
+  @media (max-width:760px){ .map6{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="eyebrow">VIBE CODING HANDBOOK · PART 2 · 전문 과정</div>
+  <h1>바이브코딩(Vibe Coding)<br><span>전문 과정 — 6가지 핵심 개념</span></h1>
+  <p>기초 5단계(클로드코드 · Git · GitHub · 데이터베이스 · Vercel)를 마쳤다면, 이제 AI를 "더 똑똑하게, 더 오래, 더 많이" 일하게 만드는 6가지 개념을 익힐 차례입니다.</p>
+  <nav class="steps">
+    <a href="#harness">01. 하네스</a>
+    <a href="#md">02. .md 파일</a>
+    <a href="#connect">03. 커넥트</a>
+    <a href="#api">04. API</a>
+    <a href="#skill">05. 스킬</a>
+    <a href="#agent">06. 에이전트</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <a class="back" href="/vibe-guide/index.html">← 바이브코딩(기초) 가이드로 돌아가기</a>
+
+  <!-- 한눈에 -->
+  <section id="overview">
+    <div class="tag">OVERVIEW · 한눈에 보기</div>
+    <h2>6가지 개념은 "AI 직원 한 명을 제대로 일하게 만드는 법"으로 이어진다</h2>
+    <div class="map6">
+      <div><em>🐎</em><b>하네스</b><p>AI가 일하는 <u>작업장</u></p></div>
+      <div><em>📄</em><b>.md 파일</b><p>AI가 읽는 <u>업무 지침서</u></p></div>
+      <div><em>🔌</em><b>커넥트</b><p>다른 서비스와 이어 주는 <u>콘센트</u></p></div>
+      <div><em>🔁</em><b>API</b><p>프로그램끼리 주고받는 <u>주문서</u></p></div>
+      <div><em>📚</em><b>스킬</b><p>필요할 때 꺼내 보는 <u>업무 매뉴얼</u></p></div>
+      <div><em>🤖</em><b>에이전트</b><p>스스로 계획하고 일하는 <u>AI 직원</u></p></div>
+    </div>
+    <div class="tip"><b>▸ 한 문장으로 연결하면</b><br>
+      <b>하네스</b>(작업장) 안에서 AI가 <b>.md 파일</b>(지침서)을 읽고, <b>커넥트</b>와 <b>API</b>로 바깥 서비스를 쓰며, <b>스킬</b>(매뉴얼)을 꺼내 쓰는 <b>에이전트</b>(AI 직원)가 되는 것 — 이것이 전문 바이브코딩입니다.</div>
+  </section>
+
+  <!-- 01 하네스 -->
+  <section id="harness">
+    <div class="tag">PART 2 · 01 · 하네스(Harness)</div>
+    <h2>하네스는 AI 모델이 파일을 읽고, 명령을 실행하고, 결과를 확인하게 해 주는 "작업 환경"이다</h2>
+    <ul class="dot">
+      <li><b>단어 뜻:</b> 하네스(harness)는 원래 말에 채우는 <b>마구(굴레)</b>예요. 힘센 말(AI 모델)에 마구를 채워야 마차를 끌 수 있듯이, AI 모델도 하네스가 있어야 실제 일을 할 수 있습니다.</li>
+      <li><b>AI 모델만 있을 때:</b> 질문하면 글로 대답만 합니다. 코드를 알려 줘도 붙여 넣고 실행하는 건 사람 몫이에요.</li>
+      <li><b>하네스가 있을 때:</b> AI가 직접 파일을 만들고 고치고, 프로그램을 실행해 오류를 보고, 다시 고치는 일을 반복합니다.</li>
+      <li><b>대표 예시:</b> 우리가 쓰는 <b>클로드코드(Claude Code)</b>가 바로 하네스입니다. Claude라는 모델에 파일·터미널·권한 관리 도구를 묶어 놓은 작업장이에요.</li>
+    </ul>
+    <div class="two">
+      <div class="box"><h4>🧠 모델 (Model)</h4><p class="m">생각하고 글을 쓰는 "두뇌"<br>예: Claude, GPT, Gemini</p></div>
+      <div class="box"><h4>🛠️ 하네스 (Harness)</h4><p class="m">두뇌가 손발을 쓰게 하는 "작업장"<br>예: 클로드코드, Cursor 같은 AI 코딩 도구</p></div>
+    </div>
+    <h3>하네스가 해 주는 일</h3>
+    <ul class="dot">
+      <li><b>도구 사용:</b> 파일 읽기·쓰기, 명령 실행, 웹 검색 같은 "손발"을 AI에게 줍니다.</li>
+      <li><b>권한 확인:</b> 파일 삭제처럼 위험한 일은 실행 전에 사람에게 허락을 받습니다.</li>
+      <li><b>기억 관리:</b> 긴 작업에서도 프로젝트 맥락을 놓치지 않도록 대화와 파일 내용을 정리해 줍니다.</li>
+    </ul>
+    <div class="tip"><b>[TIP]</b> 같은 모델이라도 어떤 하네스를 쓰느냐에 따라 결과가 크게 달라집니다. 좋은 하네스 = 좋은 작업장!</div>
+  </section>
+
+  <!-- 02 md -->
+  <section id="md">
+    <div class="tag">PART 2 · 02 · .md 파일 (마크다운)</div>
+    <h2>.md 파일은 AI가 매번 먼저 읽는 "프로젝트 업무 지침서"다</h2>
+    <ul class="dot">
+      <li><b>마크다운(Markdown)이란?:</b> <code>#</code>은 제목, <code>-</code>는 목록처럼 간단한 기호로 꾸미는 글 형식입니다. 사람도 읽기 쉽고 AI도 이해하기 쉬워요.</li>
+      <li><b>CLAUDE.md:</b> 프로젝트 폴더에 이 파일을 두면 클로드코드가 <b>작업을 시작할 때마다 자동으로 읽습니다.</b> 매번 같은 설명을 반복할 필요가 없어져요.</li>
+      <li><b>무엇을 적나요?:</b> 프로젝트 소개, 사용하는 기술, 실행·배포 명령어, 꼭 지켜야 할 규칙(예: "한국어로 답해", "디자인 색은 남색과 주황")을 적습니다.</li>
+      <li><b>그 밖의 .md:</b> <code>README.md</code>(프로젝트 설명서), <code>AGENTS.md</code>(여러 AI 도구가 함께 읽는 지침) 등이 있습니다.</li>
+    </ul>
+    <h3>CLAUDE.md 예시</h3>
+<pre class="code"># 우리 학교 미니 게임 포털
+
+## 기술
+- Next.js + TypeScript, 데이터베이스는 Turso
+- 배포: GitHub에 push하면 Vercel이 자동 배포
+
+## 규칙
+- 설명과 주석은 항상 한국어로
+- 학생 개인정보(이름·학번)는 화면에 일부만 표시
+- 새 기능을 만들면 npm run build 로 오류 확인 후 알려 줄 것</pre>
+    <div class="tip"><b>[POINT]</b> AI가 같은 실수를 반복하면 대화로 혼내기보다 <b>CLAUDE.md에 규칙 한 줄</b>을 추가하세요. 다음부터는 처음부터 지킵니다. 클로드코드에게 <b>"지금까지 정한 규칙을 CLAUDE.md에 정리해 줘"</b>라고 부탁해도 됩니다.</div>
+  </section>
+
+  <!-- 03 커넥트 -->
+  <section id="connect">
+    <div class="tag">PART 2 · 03 · 커넥트 (커넥터 · MCP)</div>
+    <h2>커넥트는 AI를 구글 드라이브·GitHub·캘린더 같은 바깥 서비스에 꽂아 주는 "콘센트"다</h2>
+    <ul class="dot">
+      <li><b>왜 필요해요?:</b> AI는 기본적으로 내 컴퓨터 폴더만 볼 수 있어요. 커넥트를 연결하면 구글 드라이브 문서, GitHub 이슈, 일정, 데이터베이스까지 직접 읽고 쓸 수 있습니다.</li>
+      <li><b>MCP(Model Context Protocol):</b> AI와 외부 도구를 연결하는 <b>공통 규격</b>이에요. USB 단자가 하나로 통일되면 어떤 기기든 꽂을 수 있듯이, MCP 규격을 따르는 도구는 어떤 AI에도 연결할 수 있습니다.</li>
+      <li><b>연결 방법:</b> Claude 앱에서는 설정의 <b>커넥터</b> 메뉴에서 버튼으로 연결하고, 클로드코드에서는 MCP 서버를 등록해 연결합니다.</li>
+    </ul>
+    <h3>이렇게 말하면 돼요 (커넥트 연결 후)</h3>
+    <div class="say">
+      <p>💬 "구글 드라이브의 <b>수행평가 계획서</b> 문서를 읽고, 그 내용대로 제출 페이지를 만들어 줘."</p>
+      <p>💬 "GitHub 이슈에 올라온 버그 목록을 보고 쉬운 것부터 고쳐 줘."</p>
+      <p>💬 "Turso 데이터베이스에서 이번 주 게시글 수를 세어 줘."</p>
+    </div>
+    <div class="tip"><b>[주의]</b> 커넥트를 연결하면 AI가 그 서비스의 내 데이터를 볼 수 있게 됩니다. <b>믿을 수 있는 공식 커넥터</b>만 연결하고, 필요 없어지면 연결을 끊으세요.</div>
+  </section>
+
+  <!-- 04 API -->
+  <section id="api">
+    <div class="tag">PART 2 · 04 · API</div>
+    <h2>API는 프로그램끼리 정해진 형식으로 "주문하고 받는" 창구다</h2>
+    <ul class="dot">
+      <li><b>쉬운 비유:</b> 식당에서 손님(내 프로그램)이 주방(다른 서비스)에 직접 들어가지 않고, <b>메뉴판과 주문서</b>(API)로 주문하면 음식(데이터)이 나오는 것과 같아요.</li>
+      <li><b>예시:</b> 이 홈페이지의 <b>오늘의 뉴스</b> 화면은 날씨·환율 API에 "서울 날씨 알려 줘"라고 요청해서 받은 데이터를 보여 줍니다.</li>
+      <li><b>API 키:</b> 많은 API는 "누가 주문했는지" 확인하려고 <b>API 키</b>(비밀 열쇠)를 요구합니다. Claude API, Gemini API도 키가 있어야 쓸 수 있어요.</li>
+    </ul>
+    <h3>요청과 응답은 이렇게 생겼어요</h3>
+<pre class="code">// 요청: "서울 날씨 알려 줘"
+GET https://api.날씨서비스.com/weather?city=Seoul
+
+// 응답: JSON 형식의 데이터
+{ "city": "Seoul", "temp": 7, "sky": "약한 비" }</pre>
+    <div class="two">
+      <div class="box"><h4>✅ 이렇게 하세요</h4><ul class="dot">
+        <li>API 키는 <code>.env</code> 파일과 Vercel 환경변수에만 저장</li>
+        <li><code>.gitignore</code>에 <code>.env</code>가 있는지 확인</li>
+        <li>키는 서버 쪽 코드에서만 사용</li></ul></div>
+      <div class="box"><h4>🚫 이러면 안 돼요</h4><ul class="dot">
+        <li>코드 파일에 키를 직접 적기</li>
+        <li>GitHub·카톡·게시판에 키 올리기</li>
+        <li>화면(브라우저) 코드에서 키 사용 — 누구나 볼 수 있어요</li></ul></div>
+    </div>
+    <div class="tip"><b>[TIP]</b> 클로드코드에게 <b>"날씨 API 연결해 줘. 키는 .env에 넣고 서버에서만 쓰게 해 줘"</b>라고 말하면 안전한 방식으로 만들어 줍니다.</div>
+  </section>
+
+  <!-- 05 스킬 -->
+  <section id="skill">
+    <div class="tag">PART 2 · 05 · 스킬(Skill)</div>
+    <h2>스킬은 AI가 필요할 때만 꺼내 읽는 "재사용 업무 매뉴얼"이다</h2>
+    <ul class="dot">
+      <li><b>CLAUDE.md와 차이:</b> CLAUDE.md는 <b>항상</b> 읽는 기본 지침이고, 스킬은 <b>그 일이 필요할 때만</b> 꺼내 읽는 전문 매뉴얼이에요. 그래서 매뉴얼이 많아도 AI가 헷갈리지 않습니다.</li>
+      <li><b>생김새:</b> 스킬 하나는 폴더 하나입니다. 그 안의 <code>SKILL.md</code>에 이름, 언제 쓰는지(설명), 작업 순서를 적고, 필요하면 예시 파일이나 스크립트를 함께 넣습니다.</li>
+      <li><b>예시:</b> "PPT 만들기", "엑셀 성적표 정리", "우리 학교 스타일로 공지문 쓰기"처럼 반복하는 일을 스킬로 만들어 두면 누가 요청해도 같은 품질로 나옵니다.</li>
+    </ul>
+    <h3>스킬 폴더 구조 예시</h3>
+<pre class="code">.claude/skills/
+└── game-page/
+    ├── SKILL.md        ← 이름 · 설명 · 작업 순서
+    └── template.html   ← 함께 쓰는 예시 파일
+
+# SKILL.md 내용
+---
+name: game-page
+description: 미니 게임 포털에 새 게임 페이지를 추가할 때 사용
+---
+1. template.html을 복사해 public/games/게임이름/index.html 로 만든다
+2. 왼쪽 위에 "← 포털로" 버튼을 넣는다
+3. 포털 메인 목록에 게임 카드를 추가한다</pre>
+    <div class="tip"><b>[POINT]</b> 같은 부탁을 세 번 이상 했다면 스킬로 만들 때입니다. <b>"방금 한 작업 순서를 스킬로 만들어 줘"</b>라고 말해 보세요.</div>
+  </section>
+
+  <!-- 06 에이전트 -->
+  <section id="agent">
+    <div class="tag">PART 2 · 06 · 에이전트(Agent)</div>
+    <h2>에이전트는 목표만 주면 스스로 계획하고, 실행하고, 확인까지 하는 "AI 직원"이다</h2>
+    <ul class="dot">
+      <li><b>챗봇과 차이:</b> 챗봇은 한 번 묻고 한 번 답합니다. 에이전트는 <b>목표</b>를 받으면 할 일을 나누고, 도구를 쓰고, 결과를 보고 다시 고치는 과정을 스스로 반복해요.</li>
+      <li><b>에이전트의 반복 고리:</b></li>
+    </ul>
+    <div class="pipe"><span>① 계획하기</span><i>→</i><span>② 도구로 실행</span><i>→</i><span>③ 결과 확인</span><i>→</i><span>④ 고치기</span><i>↺</i><span>목표 달성까지 반복</span></div>
+    <ul class="dot" style="margin-top:12px">
+      <li><b>서브에이전트:</b> 큰 일을 나눠 여러 AI에게 맡길 수도 있어요. 예를 들어 한 에이전트는 코드를 짜고, 다른 에이전트는 테스트와 검토만 맡는 식입니다.</li>
+      <li><b>사람의 역할:</b> 사람은 <b>목표를 분명하게 정하고</b>, 중요한 결정(배포, 삭제, 결제)을 <b>승인하고</b>, 결과를 <b>검토</b>하는 "팀장"이 됩니다.</li>
+    </ul>
+    <h3>좋은 목표 vs 아쉬운 목표</h3>
+    <div class="two">
+      <div class="box"><h4>👍 좋은 목표</h4><p class="m">"오목 게임 페이지를 만들어 줘. 15×15 판, 두 사람이 번갈아 두고, 5개가 이어지면 승리 메시지를 띄워. 다 만들면 직접 실행해서 승리 판정이 맞는지 확인해 줘."</p></div>
+      <div class="box"><h4>🤔 아쉬운 목표</h4><p class="m">"게임 하나 만들어 줘."<br>→ 무엇을, 어디까지, 어떻게 확인할지 정해지지 않아 결과가 들쭉날쭉해요.</p></div>
+    </div>
+    <div class="tip"><b>[주의]</b> 에이전트가 알아서 일한다고 해서 결과를 그대로 믿으면 안 됩니다. 마지막엔 꼭 <b>직접 실행해 보고</b> 확인하세요.</div>
+  </section>
+
+  <!-- 마무리 -->
+  <section id="next">
+    <div class="tag">WRAP UP · 전문 과정 체크리스트</div>
+    <h2>6가지를 하나씩 써 보면, 나만의 AI 개발팀이 완성된다</h2>
+    <div class="check">
+      <h4>✓ Part 2 실습 미션 — 하나씩 해 보고 체크하세요</h4>
+      <ol>
+        <li><b>하네스:</b> 클로드코드로 작은 웹페이지를 만들고, AI가 파일을 직접 만드는 과정을 지켜보기</li>
+        <li><b>.md 파일:</b> 내 프로젝트에 <code>CLAUDE.md</code>를 만들고 규칙 3가지 적기</li>
+        <li><b>커넥트:</b> 커넥터 하나(예: GitHub 또는 구글 드라이브)를 연결하고 자료 읽게 하기</li>
+        <li><b>API:</b> 날씨 같은 공개 API 하나를 연결하고, 키를 <code>.env</code>에 안전하게 보관하기</li>
+        <li><b>스킬:</b> 자주 하는 작업 하나를 <code>SKILL.md</code>로 만들어 다시 불러 써 보기</li>
+        <li><b>에이전트:</b> "만들고 → 실행하고 → 확인까지" 하라는 목표를 주고 결과 검토하기</li>
+      </ol>
+    </div>
+    <a class="go" href="/vibe-guide/index.html">← 바이브코딩(기초) 가이드 다시 보기</a>
+  </section>
+
+  <footer>바이브코딩(Vibe Coding) 전문 과정 · Part 2</footer>
+</main>
+
+<a class="top" href="#top" title="맨 위로">↑</a>
+</body>
+</html>

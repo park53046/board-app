@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 const TABS = [
-  { key: "guide", label: "📘 바이브코딩 가이드", src: "/vibe-guide/index.html" },
+  { key: "basic", label: "📘 바이브코딩(기초)", src: "/vibe-guide/index.html" },
+  { key: "pro", label: "🚀 바이브코딩(전문)", src: "/vibe-guide/pro.html" },
   { key: "honjobs", label: "💻 코딩 교실 ", src: "" },
 ];
 
