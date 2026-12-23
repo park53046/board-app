@@ -163,7 +163,7 @@
 <header class="hero">
   <div class="eyebrow">AI HARDWARE ARCHITECTURE</div>
   <h1>모래에서 AI 칩까지:<br><span>로직, 메모리, 그리고 HBM</span></h1>
-  <p>트랜지스터 2,080억 개가 집적된 GPU의 병렬 연산 구조부터<br>메모리 벽을 돌파하는 12단 수직 적층 HBM 패키징까지</p>
+  <p>트랜지스터 2,080억 개가 집적된 GPU의 병렬 연산 구조부터<br>메모리 벽을 돌파하는 HBM(최대 12단까지 쌓는 메모리) 패키징까지</p>
   <small>원본 출처: 유튜브 「경제1분」 — 그래서 AI 칩이 뭔데?</small>
   <nav class="steps">
     <a href="#fab">01 반도체 공정</a>
@@ -261,14 +261,14 @@
     <div class="note"><b>핵심 진단: 왜 기존 평면 DRAM으로는 AI 시대를 감당할 수 없는가?</b>
       <ol style="margin:6px 0 0;padding-left:20px">
         <li><b>속도 격차 심화:</b> AI 연산 칩(GPU)의 처리 속도는 기하급수적으로 빨라졌으나, 칩 외부의 평면 DRAM에서 데이터를 끌어오는 통로가 좁아 병목 발생</li>
-        <li><b>해결 방향:</b> 저장 공간(DRAM)을 수직으로 높게 쌓고(12층 적층), 실리콘 관통 통로로 연결해 GPU 바로 옆에 밀착 배치하는 HBM이 필수</li>
+        <li><b>해결 방향:</b> 저장 공간(DRAM)을 수직으로 높게 쌓고(최대 12단 적층), 실리콘 관통 통로로 연결해 GPU 바로 옆에 밀착 배치하는 HBM이 필수</li>
       </ol></div>
   </section>
 
   <!-- 05 -->
   <section id="hbm">
     <div class="tag">05 · HBM 3D STACKING ARCHITECTURE</div>
-    <h2>HBM은 DRAM을 12층까지 수직 적층하고 실리콘 관통 통로로 직결해 데이터 병목을 해소한다</h2>
+    <h2>HBM은 DRAM을 최대 12단까지 수직으로 쌓고 실리콘 관통 통로로 직결해 데이터 병목을 해소한다</h2>
     <div class="hbm">
       <div class="panel"><h4>기존 방식: 평면(2D) DRAM 배치</h4>
         <div class="flat">
@@ -278,7 +278,7 @@
         </div>
         <ul class="dot" style="margin-top:14px"><li>칩 면적을 넓게 차지하며 GPU와 물리적 거리 발생</li><li>제한된 배선 수로 인해 '메모리 벽' 병목 유발</li></ul>
       </div>
-      <div class="panel"><h4>혁신 구조: HBM (High Bandwidth Memory) 12단 수직 적층 단면도</h4>
+      <div class="panel"><h4>혁신 구조: HBM (High Bandwidth Memory) 수직 적층 단면도 — 최대 12단 예시</h4>
         <div class="stack">
           <div style="flex:1">
             <div class="layers" id="layers"></div>
@@ -289,8 +289,8 @@
       </div>
     </div>
     <div class="three">
-      <div><b>1. 12층 수직 적층 (3D Stacking)</b>평면으로 넓게 펴던 DRAM을 아파트처럼 최대 12층까지 수직으로 쌓아 공간 집적도 극대화</div>
-      <div><b>2. 실리콘 관통 수직 통로</b>적층된 12개 층의 실리콘을 직접 관통하는 수직 통로로 연결해 데이터가 층간 이동 없이 초고속 전송</div>
+      <div><b>1. 최대 12단 수직 적층 (3D Stacking)</b>평면으로 넓게 펴던 DRAM을 아파트처럼 최대 12단까지 수직으로 쌓아 공간 집적도 극대화</div>
+      <div><b>2. 실리콘 관통 수직 통로</b>적층된 여러 층(최대 12단)의 실리콘을 직접 관통하는 수직 통로로 연결해 데이터가 층간 이동 없이 초고속 전송</div>
       <div><b>3. 데이터 공급 병목(메모리 벽) 해소</b>수직 병렬 통로와 GPU 근접 배치의 결합으로 수천 개 GPU 코어에 끊김 없이 재료(데이터) 공급</div>
     </div>
   </section>
@@ -301,10 +301,11 @@
     <h2>B200 패키지는 2,080억 스위치 GPU 양측에 192GB HBM 8기를 직결 배치해 거리를 최소화한다</h2>
     <h3>NVIDIA B200 패키지 통합 구조 모식도 (GPU + HBM 8기 직결)</h3>
     <div class="pkg">
-      <div class="col"><div class="h">HBM #1<small>12단 적층</small></div><div class="h">HBM #2<small>12단 적층</small></div><div class="h">HBM #3<small>12단 적층</small></div><div class="h">HBM #4<small>12단 적층</small></div></div>
+      <div class="col"><div class="h">HBM #1<small>수직 적층</small></div><div class="h">HBM #2<small>수직 적층</small></div><div class="h">HBM #3<small>수직 적층</small></div><div class="h">HBM #4<small>수직 적층</small></div></div>
       <div class="gdie"><b>NVIDIA B200</b>GPU 다이<strong>2,080억 개</strong><p>트랜지스터 스위치<br>수천 개 병렬 코어가 AI 행렬 연산 수행</p></div>
-      <div class="col"><div class="h">HBM #5<small>12단 적층</small></div><div class="h">HBM #6<small>12단 적층</small></div><div class="h">HBM #7<small>12단 적층</small></div><div class="h">HBM #8<small>12단 적층</small></div></div>
+      <div class="col"><div class="h">HBM #5<small>수직 적층</small></div><div class="h">HBM #6<small>수직 적층</small></div><div class="h">HBM #7<small>수직 적층</small></div><div class="h">HBM #8<small>수직 적층</small></div></div>
     </div>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--sub);text-align:center">※ HBM은 최대 12단까지 쌓으며, 층수와 1기당 용량은 제품 세대마다 다릅니다.</p>
     <div class="kpi">
       <div><small>HBM 탑재 수량</small><strong>8기 직결</strong><p>B200 GPU 바로 옆에 HBM 8개를 밀착 배치해 데이터 왕복 거리 극소화</p></div>
       <div><small>총 HBM 메모리 용량</small><strong>192 GB</strong><p>고속 작업 공간(조리대)을 GPU 코어 바로 옆에 대규모로 확보</p></div>
@@ -319,13 +320,13 @@
     <div class="dc">
       <div class="c"><b>CPU</b><strong>전체 지휘 · 제어</strong><p>요청 분배 및 시스템 오케스트레이션<br>(총괄 셰프)</p></div>
       <div class="g"><b>GPU</b><strong>대규모 병렬 계산</strong><p>2,080억 스위치 기반 동시 다발 연산 수행<br>(수천 명 보조 요리사)</p></div>
-      <div class="m"><b>HBM</b><strong>초고속 데이터 운반</strong><p>12단 적층 · 192GB로 GPU에 끊김 없이 재료 공급<br>(초고속 조리대)</p></div>
+      <div class="m"><b>HBM</b><strong>초고속 데이터 운반</strong><p>수직 적층 HBM 192GB로 GPU에 끊김 없이 재료 공급<br>(초고속 조리대)</p></div>
       <div class="n"><b>네트워크</b><strong>수백만 칩 연결</strong><p>수백만 개의 칩을 하나의 거대한 주방으로 유기적 통합</p></div>
     </div>
     <div class="final"><h4>✓ 완성된 AI 서비스: 우리가 매일 받는 클로드(Claude) · 챗GPT(ChatGPT)의 답변</h4>
       <ul class="dot">
         <li>모래(실리카)에서 정제된 11N 실리콘이 웨이퍼와 1/4 축소 노광을 거쳐 2,080억 개 트랜지스터의 B200 GPU로 탄생</li>
-        <li>DRAM 12층 적층과 실리콘 관통 통로로 구현된 HBM(8기 · 192GB)이 GPU 바로 옆에서 메모리 벽을 돌파</li>
+        <li>DRAM을 최대 12단까지 쌓고 실리콘 관통 통로로 연결한 HBM(8기 · 192GB)이 GPU 바로 옆에서 메모리 벽을 돌파</li>
         <li>수백만 개의 CPU · GPU · HBM · 네트워크가 데이터센터 안에서 결합해 실시간 AI 추론과 응답을 완성</li>
       </ul></div>
   </section>
