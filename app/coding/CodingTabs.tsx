@@ -5,6 +5,7 @@ import { useState } from "react";
 const TABS = [
   { key: "basic", label: "📘 바이브코딩(기초)", src: "/vibe-guide/index.html" },
   { key: "pro", label: "🚀 바이브코딩(전문)", src: "/vibe-guide/pro.html" },
+  { key: "ai", label: "🧠 AI 구조", src: "/vibe-guide/ai-chips.html" },
 ];
 
 export default function CodingTabs() {
